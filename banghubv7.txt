@@ -1,0 +1,187 @@
+-- THÔNG TIN KEY & HẠN DÙNG
+
+local Key = "bangmod-vip9282726471"
+
+-- Thời gian hết hạn: Ngày 16 tháng 4 năm 2026
+
+local HanSuDung = os.time({year = 2026, month = 4, day = 16, hour = 0, min = 0, sec = 0})
+
+-- 1. KIỂM TRA THỜI GIAN THỰC TẾ
+
+if os.time() > HanSuDung then
+
+    game.Players.LocalPlayer:Kick("Script đã hết hạn sử dụng (1 tháng)! Vui lòng liên hệ Admin.")
+
+    return
+
+end
+
+-- 2. TẠO GIAO DIỆN (GUI)
+
+local ScreenGui = Instance.new("ScreenGui")
+
+ScreenGui.Name = "bangmod_Hub"
+
+ScreenGui.Parent = game.CoreGui
+
+-- BẢNG NHẬP KEY
+
+local KeyFrame = Instance.new("Frame")
+
+KeyFrame.Size = UDim2.new(0, 260, 0, 150)
+
+KeyFrame.Position = UDim2.new(0.5, -130, 0.4, -75)
+
+KeyFrame.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+
+KeyFrame.BorderSizePixel = 2
+
+KeyFrame.Draggable = true
+
+KeyFrame.Active = true
+
+KeyFrame.Parent = ScreenGui
+
+local Title = Instance.new("TextLabel")
+
+Title.Size = UDim2.new(1, 0, 0.3, 0)
+
+Title.Text = "Key DÙNG: 1 THÁNG"
+
+Title.TextColor3 = Color3.new(1, 1, 1)
+
+Title.BackgroundTransparency = 1
+
+Title.Parent = KeyFrame
+
+local TextBox = Instance.new("TextBox")
+
+TextBox.Size = UDim2.new(0, 200, 0, 40)
+
+TextBox.Position = UDim2.new(0.5, -100, 0.4, 0)
+
+TextBox.PlaceholderText = "Nhập Key: ...."
+
+TextBox.Text = ""
+
+TextBox.Parent = KeyFrame
+
+local CheckBtn = Instance.new("TextButton")
+
+CheckBtn.Size = UDim2.new(0, 120, 0, 40)
+
+CheckBtn.Position = UDim2.new(0.5, -60, 0.75, 0)
+
+CheckBtn.Text = "KÍCH HOẠT"
+
+CheckBtn.BackgroundColor3 = Color3.fromRGB(0, 180, 0)
+
+CheckBtn.TextColor3 = Color3.new(1, 1, 1)
+
+CheckBtn.Parent = KeyFrame
+
+-- MENU ĐIỀU KHIỂN CHÍNH (ẨN KHI CHƯA NHẬP KEY)
+
+local MainFrame = Instance.new("Frame")
+
+MainFrame.Size = UDim2.new(0, 160, 0, 80)
+
+MainFrame.Position = UDim2.new(0.1, 0, 0.4, 0)
+
+MainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+
+MainFrame.Visible = false
+
+MainFrame.Draggable = true
+
+MainFrame.Active = true
+
+MainFrame.Parent = ScreenGui
+
+local ToggleBtn = Instance.new("TextButton")
+
+ToggleBtn.Size = UDim2.new(1, 0, 1, 0)
+
+ToggleBtn.Text = "HITBOX: ON"
+
+ToggleBtn.BackgroundColor3 = Color3.new(1, 1, 1) -- Màu trắng tinh
+
+ToggleBtn.TextColor3 = Color3.new(0, 0, 0)
+
+ToggleBtn.Parent = MainFrame
+
+-- 3. XỬ LÝ LOGIC ẨN/HIỆN MENU
+
+CheckBtn.MouseButton1Click:Connect(function()
+
+    if TextBox.Text == Key then
+
+        KeyFrame.Visible = false -- ẨN BẢNG KEY KHI NHẬP ĐÚNG
+
+        MainFrame.Visible = true  -- HIỆN MENU HACK
+
+        print("Kích hoạt thành công!")
+
+    else
+
+        TextBox.Text = ""
+
+        TextBox.PlaceholderText = "SAI KEY RỒI!"
+
+    end
+
+end)
+
+-- 4. LOGIC HITBOX TRẮNG TINH & TỐI ƯU FPS
+
+_G.HitboxEnabled = true
+
+ToggleBtn.MouseButton1Click:Connect(function()
+
+    _G.HitboxEnabled = not _G.HitboxEnabled
+
+    ToggleBtn.Text = _G.HitboxEnabled and "HITBOX: ON" or "HITBOX: OFF"
+
+    ToggleBtn.BackgroundColor3 = _G.HitboxEnabled and Color3.new(1,1,1) or Color3.fromRGB(100,100,100)
+
+end)
+
+task.spawn(function()
+
+    while true do
+
+        task.wait(1) -- Tối ưu để không drop FPS
+
+        if _G.HitboxEnabled then
+
+            for _, v in pairs(game.Players:GetPlayers()) do
+
+                if v ~= game.Players.LocalPlayer and v.Character and v.Character:FindFirstChild("HumanoidRootPart") then
+
+                    pcall(function()
+
+                        local hrp = v.Character.HumanoidRootPart
+
+                        hrp.Size = Vector3.new(200, 200, 200)
+
+                        hrp.Transparency = 0.7
+
+                        hrp.Color = Color3.new(1, 1, 1) -- Màu trắng tinh
+
+                        hrp.Material = Enum.Material.Neon
+
+                        hrp.CanCollide = false
+
+                        hrp.Massless = true
+
+                    end)
+
+                end
+
+            end
+
+        end
+
+    end
+
+end)
